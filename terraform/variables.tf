@@ -31,7 +31,7 @@ variable "ssh_public_keys" {
 }
 
 variable "interface_network_name" {
-    type = "string"
+    type = string
     default = "vmbr0" # we can customize it later, based on previous proxmox config we use "vmbr0" as default, but we have another interface to use.
 }
 

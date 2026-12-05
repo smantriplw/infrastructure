@@ -7,7 +7,7 @@ resource "proxmox_virtual_environment_vm" "server" {
     tags = ["tf", "server"]
     scsi_hardware = "virtio-scsi-single"
 
-    operating_system = {
+    operating_system {
         type = "l26"
     }
 
