@@ -6,6 +6,11 @@ variable "proxmox_api_token" {
   type = string
 }
 
+variable "dns_servers" {
+  type = list(string)
+  default = [ "8.8.8.8", "8.8.4.4" ]
+}
+
 variable "proxmox_node" {
   type = string
   default = "pve"

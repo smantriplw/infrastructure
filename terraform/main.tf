@@ -55,10 +55,7 @@ resource "proxmox_virtual_environment_vm" "server" {
 
         # dns
         dns {
-            servers = [
-                var.gateway,
-                "8.8.8.8"
-            ]
+            servers = var.dns_servers
         }
 
         # Setup default user
