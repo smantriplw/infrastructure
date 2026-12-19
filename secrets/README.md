@@ -1,7 +1,8 @@
 # Secret configuration
 
-This directory stores SOPS-encrypted configuration consumed by Terraform.
-Secret names and values are intentionally omitted from documentation.
+This directory stores SOPS-encrypted configuration consumed by Terraform and
+Kubernetes. Secret names and values are intentionally omitted from
+documentation.
 
 The repository-level `.sops.yaml` defines which files are encrypted and which
 PGP recipients can access them. SOPS metadata remains visible; secret values
@@ -43,6 +44,16 @@ sops encrypt --in-place secrets/terraform.sops.yaml
 
 All configured PGP recipients must be available and capable of encryption.
 Operators also need access to a matching private key to decrypt.
+
+### Apply Kubernetes secrets
+
+Pipe decrypted Kubernetes Secret manifests directly to `kubectl`; do not print
+decrypted values to the terminal:
+
+```sh
+sops decrypt secrets/vaultwarden.secret.yaml | kubectl apply -n internal -f -
+sops decrypt secrets/vaultwarden-postgres.secret.yaml | kubectl apply -n internal -f -
+```
 
 ## Recipient changes
 
