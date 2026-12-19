@@ -1,0 +1,13 @@
+global:
+  tolerations:
+    - key: node-role.kubernetes.io/control-plane
+      operator: Equal
+      value: "true"
+      effect: NoSchedule
+
+defaultSettings:
+  defaultReplicaCount: '{"v1":"2","v2":"2"}'
+  taintToleration: node-role.kubernetes.io/control-plane=true:NoSchedule
+
+persistence:
+  defaultClassReplicaCount: 2

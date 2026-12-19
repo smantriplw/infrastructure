@@ -4,6 +4,10 @@ This directory holds the repository's Kubernetes/K3s resource definitions and
 cluster-specific configuration. Proxmox provisioning remains in the Terraform
 module.
 
+Longhorn's chart values, node prerequisites, and installation guidance are in
+[`longhorn/`](./longhorn/). Longhorn is installed separately with Helm; do not
+apply chart values using `kubectl apply`.
+
 Sensitive values belong in the encrypted secret configuration, not in
 unencrypted Kubernetes manifests. The secret-handling workflow is documented in
 [`../secrets/README.md`](../secrets/README.md).
@@ -52,6 +56,8 @@ shared `/data` claim uses Longhorn RWX, while PostgreSQL uses a single
 a single point of failure. Vaultwarden multi-instance behavior is also not
 guaranteed by upstream, so validate client sync and websocket behavior before
 relying on this as a highly available service.
+The application replicas prefer separate Kubernetes nodes, but may share one
+when another node is unavailable.
 
 On a new cluster, apply the manifest first to create the `internal` namespace,
 then apply the encrypted secrets. The workloads retry after their secrets are
