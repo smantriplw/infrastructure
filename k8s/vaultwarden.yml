@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: vaultwarden-sman3palu
+  name: internal
   labels:
     environment: production
     app.kubernetes.io/name: vaultwarden
@@ -12,7 +12,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: vaultwarden-sman3palu-data
-  namespace: vaultwarden-sman3palu
+  namespace: internal
 spec:
   accessModes:
     - ReadWriteOnce
@@ -26,7 +26,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: vaultwarden-sman3palu
-  namespace: vaultwarden-sman3palu
+  namespace: internal
 spec:
   replicas: 1
   strategy:
@@ -101,7 +101,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: vaultwarden-sman3palu
-  namespace: vaultwarden-sman3palu
+  namespace: internal
 spec:
   type: ClusterIP
   selector:
@@ -116,7 +116,7 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
   name: vaultwarden-sman3palu
-  namespace: vaultwarden-sman3palu
+  namespace: internal
 spec:
   parentRefs:
     - name: traefik-gateway
