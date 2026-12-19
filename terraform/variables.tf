@@ -1,14 +1,7 @@
-variable "proxmox_endpoint" {
-  type = string
-}
-
-variable "proxmox_api_token" {
-  type = string
-}
-
 variable "dns_servers" {
   type = list(string)
   default = [ "8.8.8.8", "8.8.4.4" ]
+  sensitive = true
 }
 
 variable "proxmox_node" {
@@ -26,23 +19,9 @@ variable "datastore_id" {
   default = "local-lvm"
 }
 
-variable "gateway" {
-  type = string
-  default = "192.168.26.100" # from NOC
-}
-
-variable "ssh_public_keys" {
-  type = list(string)
-}
-
 variable "interface_network_name" {
     type = string
     default = "vmbr0" # we can customize it later, based on previous proxmox config we use "vmbr0" as default, but we have another interface to use.
-}
-
-variable "vm_user" {
-    type = string
-    default = "vm"
 }
 
 variable "servers" {

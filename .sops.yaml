@@ -1,0 +1,9 @@
+creation_rules:
+  - path_regex: ^secrets/.*\.secret\.ya?ml$
+    encrypted_regex: ^(data|stringData)$
+    key_groups: &pgp_key_groups
+      - pgp:
+          - C8DEB3E0BFB1DF6A65555E8DAB04E74687298B22
+
+  - path_regex: ^secrets/.*\.sops\.ya?ml$
+    key_groups: *pgp_key_groups

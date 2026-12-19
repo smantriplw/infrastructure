@@ -2,7 +2,7 @@ resource "proxmox_virtual_environment_vm" "server" {
     for_each = var.servers
 
     name = each.key
-    node_name = var.proxmox_node
+    node_name = local.secrets.proxmox_node
     vm_id = each.value.vm_id
     tags = ["tf", "server"]
     scsi_hardware = "virtio-scsi-single"
@@ -49,19 +49,19 @@ resource "proxmox_virtual_environment_vm" "server" {
             ipv4 {
                 # from NOC give us /24 ipv4 block
                 address = "${each.value.ip}/24"
-                gateway = var.gateway
+                gateway = local.secrets.gateway
             }
         }
 
         # dns
         dns {
-            servers = var.dns_servers
+            servers = local.secrets.dns_servers
         }
 
         # Setup default user
         user_account {
-            username = var.vm_user
-            keys = var.ssh_public_keys
+            username = local.secrets.vm_user
+            keys = local.secrets.ssh_public_keys
         }
     }
 
