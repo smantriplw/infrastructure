@@ -9,7 +9,7 @@ system-managed Longhorn components. The default replica count is two, matching
 the current two Longhorn nodes. Revisit this setting when the number of storage
 nodes changes. Workloads that need their own policy can set
 `numberOfReplicas` on their StorageClass, as `longhorn-rwx` does in
-[`../vaultwarden.yml`](../vaultwarden.yml).
+[`storageclass-longhorn-rwx.yaml`](../infrastructure/production/storageclass-longhorn-rwx.yaml).
 
 ## Node prerequisites
 
