@@ -7,3 +7,10 @@ creation_rules:
 
   - path_regex: ^secrets/.*\.sops\.ya?ml$
     key_groups: *pgp_key_groups
+
+  - path_regex: ^k8s/(infrastructure|apps)/.*\.secret\.ya?ml$
+    encrypted_regex: ^(data|stringData)$
+    age: age1tgnlf7c9uqmp6z8a4gf4djn5xjjhhtkclehmlee2z8thrp6pee7qup93l2
+
+  - path_regex: ^k8s/(infrastructure|apps)/.*\.sops\.ya?ml$
+    age: age1tgnlf7c9uqmp6z8a4gf4djn5xjjhhtkclehmlee2z8thrp6pee7qup93l2
